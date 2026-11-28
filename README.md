@@ -9,9 +9,7 @@ Here are the steps to get started:
 4. Check port [3000](http://localhost:3000/)
 
 ## Server Access
-For server access, you need an invitation to our DigitalOcean server. Reach out to edwinbroce@gmail.com to get one. Once you have an invitation to the server, follow the steps found in the documentation below:
-
-[Server Access Documentation](https://broceedwin.atlassian.net/wiki/external/MWRlYTcxNjBjZDA5NDUxN2I2NTAzODJhZTJiZTA3ZDk)
+For server access, you need an invitation to our DigitalOcean server. Reach out to edwinbroce@gmail.com to get one.
 
 ## Production Application
 The production application lives at [weather.edwinbroce.com](https://weather.edwinbroce.com). It is public, so you don't need a VPN to open it.
@@ -20,18 +18,9 @@ The production application lives at [weather.edwinbroce.com](https://weather.edw
 
 > **NOTE:** This section describes a previous version of the application. The current version doesn't use a VPN. The VPN setup is kept here for reference only.
 
-In the previous version, the production application lived at [weather.edwinbroce.com](https://weather.edwinbroce.com) behind a VPN. For step-by-step instructions on how to access that version, follow the documentation below:
-
-[Usage Instructions](https://broceedwin.atlassian.net/wiki/external/MjgyMjA0ZjM2NTUyNDg2ZGJlMDM5NjQ3ZTQxOTdlNjc) - Instructions on how to access the application through the VPN (previous version)
+In the previous version, the production application lived at [weather.edwinbroce.com](https://weather.edwinbroce.com) behind a VPN.
 
 **Note: The previous version needed a client (an `.ovpn` file) provided by the development team in order to get access to the application.**
-
-## About the Development Process
-
-To learn more about the Weather App development process, take a look at the following resources:
-
-- [Programming Logs and AI Usage](https://broceedwin.atlassian.net/wiki/external/ZGM0MDQxNzcwNmM0NDRiZmFhNTc3ZGNhMmQyODU0ODM) - Logs of the development done on the server and the project setup in Ubuntu. Also includes a breakdown of when I used AI and samples of the prompts I ran.
-- [UX Design Document](https://broceedwin.atlassian.net/wiki/external/Y2YzOWNlYzFmZTIyNDNmNzg0ZDU3ZGI4NWRiYWJjYjQ) - Design documents.
 
 ## Deploying On Digital Ocean
 
