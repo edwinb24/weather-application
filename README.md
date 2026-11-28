@@ -9,23 +9,10 @@ Here are the steps to get started:
 4. Check port [3000](http://localhost:3000/)
 
 ## Server Access
-For server access, you need an invitation to our DigitalOcean server. Reach out to edwinbroce@gmail.com to get one. Once you have an invitation to the server, follow the steps found in the documentation below:
-
-[Server Access Documentation](https://broceedwin.atlassian.net/wiki/external/MWRlYTcxNjBjZDA5NDUxN2I2NTAzODJhZTJiZTA3ZDk)
+For server access, you need an invitation to our DigitalOcean server. Reach out to edwinbroce@gmail.com to get one.
 
 ## Production Application
-The production application lives at [weather.edwinbroce.com](weather.edwinbroce.com) behind a VPN. For step-by-step instructions on how to access the application, follow the documentation below:
-
-[Usage Instructions](https://broceedwin.atlassian.net/wiki/external/MjgyMjA0ZjM2NTUyNDg2ZGJlMDM5NjQ3ZTQxOTdlNjc) - Instructions on how to access the application
-
-**Note: You'll need a client (an `.ovpn` file) provided by the development team in order to get access to the application**
-
-## About the Development Process
-
-To learn more about the Weather App development process, take a look at the following resources:
-
-- [Programming Logs and AI Usage](https://broceedwin.atlassian.net/wiki/external/ZGM0MDQxNzcwNmM0NDRiZmFhNTc3ZGNhMmQyODU0ODM) - Logs of the development done on the server and the project setup in Ubuntu. Also includes a breakdown of when I used AI and samples of the prompts I ran.
-- [UX Design Document](https://broceedwin.atlassian.net/wiki/external/Y2YzOWNlYzFmZTIyNDNmNzg0ZDU3ZGI4NWRiYWJjYjQ) - Design documents.
+The production application lives at [weather.edwinbroce.com](https://weather.edwinbroce.com).
 
 ## Deploying On Digital Ocean
 
@@ -186,9 +173,8 @@ Use this procedure if the version in production does not work. You do not build 
 
 #### Your computer
 
-4. Connect to the VPN.
-5. Open [weather.edwinbroce.com](https://weather.edwinbroce.com).
-6. Search for a city and a ZIP code, and make sure that weather data shows.
+4. Open [weather.edwinbroce.com](https://weather.edwinbroce.com).
+5. Search for a city and a ZIP code, and make sure that weather data shows.
 
 ### Common errors
 
@@ -201,3 +187,13 @@ Use this procedure if the version in production does not work. You do not build 
 | The Linux server | `syntax error near unexpected token 'newline'` | You typed a placeholder such as `<sha>`. Use the real value |
 | The Linux server | `.env: permission denied` | Your user does not own `/opt/weather-application/.env`. Do not use `sudo`. Fix the owner with `chown` |
 | The Linux server | `container name "/weather-application" is already in use` | Run `docker rm -f weather-application`, then `docker run` again |
+
+## Previous setup
+
+> **NOTE:** This section describes how a previous version of the application operated. The current version doesn't work this way. It is kept here for reference only.
+
+### VPN access
+
+- The production application at [weather.edwinbroce.com](https://weather.edwinbroce.com) was only reachable through a VPN.
+- To open it, you needed a VPN client (an `.ovpn` file) provided by the development team.
+- To check a release in [Verify production](#verify-production), you first connected to the VPN on your computer, then opened the site.
