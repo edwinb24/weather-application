@@ -37,20 +37,31 @@ Production runs the `prod` branch. Work is merged into `main` through pull reque
 
 The workflow [deploy.yml](.github/workflows/deploy.yml) deploys every push to `prod` that changes `.next/standalone/**`, `Dockerfile`, `.dockerignore` or the workflow itself.
 
-1. On a task branch, build the standalone app and commit it together with the source changes:
+Task pull requests into `main` carry source changes only. A release builds the app **once**, from the latest `main`, so the build always matches the code being released.
+
+1. Start a build branch from the latest `main` and build the standalone app:
    ```
+   git checkout main && git pull --ff-only origin main && git checkout -b release/build-<release_date>
    yarn build:standalone
    ```
-   > **CAUTION:** The image copies the `.next/standalone` folder as it is. If you do not rebuild, the old build goes to production again.
-2. Open a pull request into `main` and merge it.
-3. Open a release pull request from `main` into `prod`. On GitHub, go to **Pull requests → New pull request**, set **base** to `prod` and **compare** to `main`. Or run:
+   Make sure to replace `<release_date>` with today's date, for example `2026-11-28`.
+2. Test the build: start `node server.js` from `.next/standalone` and check the main pages on http://localhost:3000. Stop the server, then delete `.next/standalone/.next/server/route-cache/` if the run created it.
+3. Commit **only the `.next/standalone` folder**, push the branch, open a pull request into `main` and merge it:
+   ```
+   git add -A .next/standalone
+   git commit -m "Standalone build for the <release_date> release"
+   git push -u origin release/build-<release_date>
+   ```
+   Make sure to replace `<release_date>` with the same date as in step 1. If another pull request was merged into `main` after step 1, the build is out of date: start again at step 1.
+   > **CAUTION:** The image copies the `.next/standalone` folder as it is. Without a new build, the old build goes to production again.
+4. Open a release pull request from `main` into `prod`. On GitHub, go to **Pull requests → New pull request**, set **base** to `prod` and **compare** to `main`. Or run:
    ```
    gh pr create --base prod --head main --title "Release <release_date>" --body "Release main to prod"
    ```
    Make sure to replace `<release_date>` with today's date, for example `2026-11-27`.
-4. Merge the release pull request with **Create a merge commit**. Do not squash or rebase it: that rewrites the commits, so `prod` drifts away from `main` and the next release pull request shows old changes again or conflicts.
-5. GitHub Actions builds the image, tags it with the short SHA of the new commit on `prod`, and deploys it. Follow the run under **Actions → Deploy to production**.
-6. Do the steps in [Verify production](#verify-production).
+5. Merge the release pull request with **Create a merge commit**. Do not squash or rebase it: that rewrites the commits, so `prod` drifts away from `main` and the next release pull request shows old changes again or conflicts.
+6. GitHub Actions builds the image, tags it with the short SHA of the new commit on `prod`, and deploys it. Follow the run under **Actions → Deploy to production**.
+7. Do the steps in [Verify production](#verify-production).
 
 To deploy `prod` again without changes, open **Actions → Deploy to production → Run workflow** and choose `prod`. A run started from any other branch skips the deploy job.
 
