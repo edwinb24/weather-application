@@ -14,11 +14,17 @@ For server access, you need an invitation to our DigitalOcean server. Reach out 
 [Server Access Documentation](https://broceedwin.atlassian.net/wiki/external/MWRlYTcxNjBjZDA5NDUxN2I2NTAzODJhZTJiZTA3ZDk)
 
 ## Production Application
-The production application lives at [weather.edwinbroce.com](weather.edwinbroce.com) behind a VPN. For step-by-step instructions on how to access the application, follow the documentation below:
+The production application lives at [weather.edwinbroce.com](https://weather.edwinbroce.com). It is public, so you don't need a VPN to open it.
 
-[Usage Instructions](https://broceedwin.atlassian.net/wiki/external/MjgyMjA0ZjM2NTUyNDg2ZGJlMDM5NjQ3ZTQxOTdlNjc) - Instructions on how to access the application
+### Previous version: VPN access
 
-**Note: You'll need a client (an `.ovpn` file) provided by the development team in order to get access to the application**
+> **NOTE:** This section describes a previous version of the application. The current version doesn't use a VPN. The VPN setup is kept here for reference only.
+
+In the previous version, the production application lived at [weather.edwinbroce.com](https://weather.edwinbroce.com) behind a VPN. For step-by-step instructions on how to access that version, follow the documentation below:
+
+[Usage Instructions](https://broceedwin.atlassian.net/wiki/external/MjgyMjA0ZjM2NTUyNDg2ZGJlMDM5NjQ3ZTQxOTdlNjc) - Instructions on how to access the application through the VPN (previous version)
+
+**Note: The previous version needed a client (an `.ovpn` file) provided by the development team in order to get access to the application.**
 
 ## About the Development Process
 
@@ -186,9 +192,8 @@ Use this procedure if the version in production does not work. You do not build 
 
 #### Your computer
 
-4. Connect to the VPN.
-5. Open [weather.edwinbroce.com](https://weather.edwinbroce.com).
-6. Search for a city and a ZIP code, and make sure that weather data shows.
+4. Open [weather.edwinbroce.com](https://weather.edwinbroce.com). You don't need a VPN. (The previous version needed one; see [Previous version: VPN access](#previous-version-vpn-access).)
+5. Search for a city and a ZIP code, and make sure that weather data shows.
 
 ### Common errors
 
