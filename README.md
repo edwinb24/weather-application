@@ -12,15 +12,7 @@ Here are the steps to get started:
 For server access, you need an invitation to our DigitalOcean server. Reach out to edwinbroce@gmail.com to get one.
 
 ## Production Application
-The production application lives at [weather.edwinbroce.com](https://weather.edwinbroce.com). It is public, so you don't need a VPN to open it.
-
-### Previous version: VPN access
-
-> **NOTE:** This section describes a previous version of the application. The current version doesn't use a VPN. The VPN setup is kept here for reference only.
-
-In the previous version, the production application lived at [weather.edwinbroce.com](https://weather.edwinbroce.com) behind a VPN.
-
-**Note: The previous version needed a client (an `.ovpn` file) provided by the development team in order to get access to the application.**
+The production application lives at [weather.edwinbroce.com](https://weather.edwinbroce.com).
 
 ## Deploying On Digital Ocean
 
@@ -181,7 +173,7 @@ Use this procedure if the version in production does not work. You do not build 
 
 #### Your computer
 
-4. Open [weather.edwinbroce.com](https://weather.edwinbroce.com). You don't need a VPN. (The previous version needed one; see [Previous version: VPN access](#previous-version-vpn-access).)
+4. Open [weather.edwinbroce.com](https://weather.edwinbroce.com).
 5. Search for a city and a ZIP code, and make sure that weather data shows.
 
 ### Common errors
@@ -195,3 +187,13 @@ Use this procedure if the version in production does not work. You do not build 
 | The Linux server | `syntax error near unexpected token 'newline'` | You typed a placeholder such as `<sha>`. Use the real value |
 | The Linux server | `.env: permission denied` | Your user does not own `/opt/weather-application/.env`. Do not use `sudo`. Fix the owner with `chown` |
 | The Linux server | `container name "/weather-application" is already in use` | Run `docker rm -f weather-application`, then `docker run` again |
+
+## Previous setup
+
+> **NOTE:** This section describes how a previous version of the application operated. The current version doesn't work this way. It is kept here for reference only.
+
+### VPN access
+
+- The production application at [weather.edwinbroce.com](https://weather.edwinbroce.com) was only reachable through a VPN.
+- To open it, you needed a VPN client (an `.ovpn` file) provided by the development team.
+- To check a release in [Verify production](#verify-production), you first connected to the VPN on your computer, then opened the site.
