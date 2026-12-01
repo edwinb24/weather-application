@@ -18,6 +18,8 @@ The production application lives at [weather.edwinbroce.com](https://weather.edw
 
 The application runs in a Docker container on the Ubuntu server, behind an Apache reverse proxy on `127.0.0.1:3000`. Each image in GitHub Container Registry (GHCR) has the short commit SHA as its tag, so you can deploy or roll back to any commit.
 
+The GHCR package `ghcr.io/edwinb24/weather-application` is **public** (since 2026-12-01): anyone can pull it, and the server pulls it without `docker login`. Never put a secret in the image. `.dockerignore` keeps every `.env*` file out of it, and the server reads the API key from `/opt/weather-application/.env` when the container starts. A public package can't be made private again.
+
 Production runs the `prod` branch. Work is merged into `main` through pull requests, and merging into `main` never deploys. A release is a pull request from `main` into `prod`.
 
 ### Release to production
@@ -183,7 +185,7 @@ Use this procedure if the version in production does not work. You do not build 
 | Your computer | `failed to connect to the docker API` | Start Docker Desktop and wait for **Engine running** |
 | Your computer | `bash: =: command not found` | You used PowerShell syntax in Git Bash. Use `sha=$(git rev-parse --short HEAD)` |
 | Your computer | `tag does not exist` on `docker push` | The build did not make that tag. Run `docker build` again |
-| Both | `denied` or `unauthorized` | Run `docker login ghcr.io -u edwinb24` again. Your token may have expired |
+| Your computer | `denied` or `unauthorized` on `docker push` | Run `docker login ghcr.io -u edwinb24` again. Your token may have expired. The server needs no login, because the package is public |
 | The Linux server | `syntax error near unexpected token 'newline'` | You typed a placeholder such as `<sha>`. Use the real value |
 | The Linux server | `.env: permission denied` | Your user does not own `/opt/weather-application/.env`. Do not use `sudo`. Fix the owner with `chown` |
 | The Linux server | `container name "/weather-application" is already in use` | Run `docker rm -f weather-application`, then `docker run` again |

@@ -14,6 +14,7 @@ ssh -o BatchMode=yes edwinbroce-claude "sudo -n /usr/bin/docker ps"
 - The aliases are defined in the developer's local SSH config (`~/.ssh/edwinbroce.com/config`). Do not write the IP, user names, or key paths in this repo.
 - The developer's own user is in the `docker` group, so run `docker` without `sudo` there.
 - The app runs in one container named `weather-application`. The image is `ghcr.io/edwinb24/weather-application:<git-sha>`.
+- The GHCR package is public (since 2026-12-01), so the server pulls without `docker login`. Anyone can pull every image, so never put a secret in the image, in a build argument or in the build output. `.dockerignore` excludes `.next/standalone/**/.env*`.
 - The container publishes `127.0.0.1:3000:3000` only. Apache sits in front of it and handles HTTPS. Never publish port 3000 without `127.0.0.1:`.
 - Environment variables are in `/opt/weather-application/.env` on the server.
 - Do not use the GitHub Actions deploy key for interactive access. It is only for CI.
