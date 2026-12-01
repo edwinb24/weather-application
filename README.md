@@ -9,27 +9,16 @@ Here are the steps to get started:
 4. Check port [3000](http://localhost:3000/)
 
 ## Server Access
-For server access, you need an invitation to our DigitalOcean server. Reach out to edwinbroce@gmail.com to get one. Once you have an invitation to the server, follow the steps found in the documentation below:
-
-[Server Access Documentation](https://broceedwin.atlassian.net/wiki/external/MWRlYTcxNjBjZDA5NDUxN2I2NTAzODJhZTJiZTA3ZDk)
+For server access, you need an invitation to our DigitalOcean server. Reach out to edwinbroce@gmail.com to get one.
 
 ## Production Application
-The production application lives at [weather.edwinbroce.com](weather.edwinbroce.com) behind a VPN. For step-by-step instructions on how to access the application, follow the documentation below:
-
-[Usage Instructions](https://broceedwin.atlassian.net/wiki/external/MjgyMjA0ZjM2NTUyNDg2ZGJlMDM5NjQ3ZTQxOTdlNjc) - Instructions on how to access the application
-
-**Note: You'll need a client (an `.ovpn` file) provided by the development team in order to get access to the application**
-
-## About the Development Process
-
-To learn more about the Weather App development process, take a look at the following resources:
-
-- [Programming Logs and AI Usage](https://broceedwin.atlassian.net/wiki/external/ZGM0MDQxNzcwNmM0NDRiZmFhNTc3ZGNhMmQyODU0ODM) - Logs of the development done on the server and the project setup in Ubuntu. Also includes a breakdown of when I used AI and samples of the prompts I ran.
-- [UX Design Document](https://broceedwin.atlassian.net/wiki/external/Y2YzOWNlYzFmZTIyNDNmNzg0ZDU3ZGI4NWRiYWJjYjQ) - Design documents.
+The production application lives at [weather.edwinbroce.com](https://weather.edwinbroce.com).
 
 ## Deploying On Digital Ocean
 
 The application runs in a Docker container on the Ubuntu server, behind an Apache reverse proxy on `127.0.0.1:3000`. Each image in GitHub Container Registry (GHCR) has the short commit SHA as its tag, so you can deploy or roll back to any commit.
+
+The GHCR package `ghcr.io/edwinb24/weather-application` is **public** (since 2026-12-01): anyone can pull it, and the server pulls it without `docker login`. Never put a secret in the image. `.dockerignore` keeps every `.env*` file out of it, and the server reads the API key from `/opt/weather-application/.env` when the container starts. A public package can't be made private again.
 
 Production runs the `prod` branch. Work is merged into `main` through pull requests, and merging into `main` never deploys. A release is a pull request from `main` into `prod`.
 
@@ -37,20 +26,31 @@ Production runs the `prod` branch. Work is merged into `main` through pull reque
 
 The workflow [deploy.yml](.github/workflows/deploy.yml) deploys every push to `prod` that changes `.next/standalone/**`, `Dockerfile`, `.dockerignore` or the workflow itself.
 
-1. On a task branch, build the standalone app and commit it together with the source changes:
+Task pull requests into `main` carry source changes only. A release builds the app **once**, from the latest `main`, so the build always matches the code being released.
+
+1. Start a build branch from the latest `main` and build the standalone app:
    ```
+   git checkout main && git pull --ff-only origin main && git checkout -b release/build-<release_date>
    yarn build:standalone
    ```
-   > **CAUTION:** The image copies the `.next/standalone` folder as it is. If you do not rebuild, the old build goes to production again.
-2. Open a pull request into `main` and merge it.
-3. Open a release pull request from `main` into `prod`. On GitHub, go to **Pull requests → New pull request**, set **base** to `prod` and **compare** to `main`. Or run:
+   Make sure to replace `<release_date>` with today's date, for example `2026-11-28`.
+2. Test the build: start `node server.js` from `.next/standalone` and check the main pages on http://localhost:3000. Stop the server, then delete `.next/standalone/.next/server/route-cache/` if the run created it.
+3. Commit **only the `.next/standalone` folder**, push the branch, open a pull request into `main` and merge it:
+   ```
+   git add -A .next/standalone
+   git commit -m "Standalone build for the <release_date> release"
+   git push -u origin release/build-<release_date>
+   ```
+   Make sure to replace `<release_date>` with the same date as in step 1. If another pull request was merged into `main` after step 1, the build is out of date: start again at step 1.
+   > **CAUTION:** The image copies the `.next/standalone` folder as it is. Without a new build, the old build goes to production again.
+4. Open a release pull request from `main` into `prod`. On GitHub, go to **Pull requests → New pull request**, set **base** to `prod` and **compare** to `main`. Or run:
    ```
    gh pr create --base prod --head main --title "Release <release_date>" --body "Release main to prod"
    ```
    Make sure to replace `<release_date>` with today's date, for example `2026-11-27`.
-4. Merge the release pull request with **Create a merge commit**. Do not squash or rebase it: that rewrites the commits, so `prod` drifts away from `main` and the next release pull request shows old changes again or conflicts.
-5. GitHub Actions builds the image, tags it with the short SHA of the new commit on `prod`, and deploys it. Follow the run under **Actions → Deploy to production**.
-6. Do the steps in [Verify production](#verify-production).
+5. Merge the release pull request with **Create a merge commit**. Do not squash or rebase it: that rewrites the commits, so `prod` drifts away from `main` and the next release pull request shows old changes again or conflicts.
+6. GitHub Actions builds the image, tags it with the short SHA of the new commit on `prod`, and deploys it. Follow the run under **Actions → Deploy to production**.
+7. Do the steps in [Verify production](#verify-production).
 
 To deploy `prod` again without changes, open **Actions → Deploy to production → Run workflow** and choose `prod`. A run started from any other branch skips the deploy job.
 
@@ -175,9 +175,8 @@ Use this procedure if the version in production does not work. You do not build 
 
 #### Your computer
 
-4. Connect to the VPN.
-5. Open [weather.edwinbroce.com](https://weather.edwinbroce.com).
-6. Search for a city and a ZIP code, and make sure that weather data shows.
+4. Open [weather.edwinbroce.com](https://weather.edwinbroce.com).
+5. Search for a city and a ZIP code, and make sure that weather data shows.
 
 ### Common errors
 
@@ -186,7 +185,17 @@ Use this procedure if the version in production does not work. You do not build 
 | Your computer | `failed to connect to the docker API` | Start Docker Desktop and wait for **Engine running** |
 | Your computer | `bash: =: command not found` | You used PowerShell syntax in Git Bash. Use `sha=$(git rev-parse --short HEAD)` |
 | Your computer | `tag does not exist` on `docker push` | The build did not make that tag. Run `docker build` again |
-| Both | `denied` or `unauthorized` | Run `docker login ghcr.io -u edwinb24` again. Your token may have expired |
+| Your computer | `denied` or `unauthorized` on `docker push` | Run `docker login ghcr.io -u edwinb24` again. Your token may have expired. The server needs no login, because the package is public |
 | The Linux server | `syntax error near unexpected token 'newline'` | You typed a placeholder such as `<sha>`. Use the real value |
 | The Linux server | `.env: permission denied` | Your user does not own `/opt/weather-application/.env`. Do not use `sudo`. Fix the owner with `chown` |
 | The Linux server | `container name "/weather-application" is already in use` | Run `docker rm -f weather-application`, then `docker run` again |
+
+## Previous setup
+
+> **NOTE:** This section describes how a previous version of the application operated. The current version doesn't work this way. It is kept here for reference only.
+
+### VPN access
+
+- The production application at [weather.edwinbroce.com](https://weather.edwinbroce.com) was only reachable through a VPN.
+- To open it, you needed a VPN client (an `.ovpn` file) provided by the development team.
+- To check a release in [Verify production](#verify-production), you first connected to the VPN on your computer, then opened the site.
