@@ -1,5 +1,15 @@
 # CLAUDE.md
 
+## Task sizes and merging
+
+Every change goes through a pull request into `main`, whatever its size. The steps are in the `task-development` skill of the Active Projects workspace (`../.claude/skills/task-development/`), and the sizes are in its `project-development` skill.
+
+- **Verified:** in small, medium and large tasks, the success criteria in Highground Manager are a checklist. The verifying agent (a fresh agent that reviews the change) ticks each line it confirmed, and the task is verified when every line is ticked.
+- **Tiny and small:** the `merging-agent` (Opus) merges the pull request, or asks for a human review.
+- **Medium and large:** the user reviews and merges the pull request. The user also merges every pull request into `prod`.
+- The agent that does the task, the verifying agent and the merging agent are always different agents.
+- Where the skill or the `merging-agent` isn't available (for example in a cloud session), the user merges.
+
 ## Production server
 
 The app is deployed to a DigitalOcean droplet. Reach it over SSH with the alias from the local SSH config:

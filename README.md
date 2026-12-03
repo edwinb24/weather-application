@@ -22,7 +22,7 @@ The GHCR package `ghcr.io/edwinb24/weather-application` is **public** (since 202
 
 Production runs the `prod` branch. Work is merged into `main` through pull requests, and merging into `main` never deploys. A release is a pull request from `main` into `prod`.
 
-**Who merges:** Claude may approve and merge a small or medium task pull request, or a release's build pull request, into `main` with the `model-edwinb24` account. It does this only after a separate review finds no problem and the required check passes. The developer merges large tasks, any change to `.github/`, `.claude/settings*` or `Dockerfile`, and every release pull request into `prod`.
+**Who merges:** tiny and small task pull requests, and a release's build pull request, go to a merging agent (Claude Opus). It merges them into `main` with the `model-edwinb24` account, or asks the developer for a review first. It did not work on the change, and it did not verify it. The required check passes first. The developer merges medium and large tasks, any change to `.github/`, `.claude/settings*` or `Dockerfile`, and every release pull request into `prod`.
 
 ### Release to production
 
